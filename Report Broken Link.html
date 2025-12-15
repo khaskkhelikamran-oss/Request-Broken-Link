@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Broken Link | 779flix</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+}
+.container{
+    width:100%;
+    max-width:480px;
+    background:#111;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+.container h1{
+    text-align:center;
+    margin-bottom:10px;
+    font-size:26px;
+}
+.container p{
+    text-align:center;
+    font-size:14px;
+    color:#ccc;
+    margin-bottom:20px;
+}
+form label{
+    display:block;
+    margin-bottom:6px;
+    font-size:14px;
+}
+form input, form textarea{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+    margin-bottom:15px;
+    font-size:14px;
+}
+form textarea{
+    resize:none;
+    min-height:100px;
+}
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#ff3d00;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#ff5722;
+}
+.footer-note{
+    margin-top:15px;
+    text-align:center;
+    font-size:12px;
+    color:#aaa;
+}
+</style>
+</head>
+<body><div class="container">
+    <h1>Report Broken Link</h1>
+    <p>If you found a broken or incorrect link on 779flix, please report it below.</p><form onsubmit="sendMail(event)">
+    <label>Your Name</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+
+    <label>Your Gmail</label>
+    <input type="email" id="email" placeholder="Enter your Gmail" required>
+
+    <label>Broken URL</label>
+    <input type="url" id="url" placeholder="https://example.com/broken-link" required>
+
+    <label>Complaint / Message</label>
+    <textarea id="message" placeholder="Describe the issue..." required></textarea>
+
+    <button type="submit">Send via Gmail</button>
+</form>
+
+<div class="footer-note">
+    Mail will be sent to <b>online3payouts@gmail.com</b>
+</div>
+
+</div><script>
+function sendMail(e){
+    e.preventDefault();
+
+    var name = document.getElementById('name').value;
+    var email = document.getElementById('email').value;
+    var url = document.getElementById('url').value;
+    var message = document.getElementById('message').value;
+
+    var subject = encodeURIComponent('Broken Link Report - 779flix');
+    var body = encodeURIComponent(
+        'Name: ' + name + '\n' +
+        'User Gmail: ' + email + '\n' +
+        'Broken URL: ' + url + '\n\n' +
+        'Complaint:\n' + message
+    );
+
+    window.location.href = 'mailto:online3payouts@gmail.com?subject=' + subject + '&body=' + body;
+}
+</script></body>
+</html>
